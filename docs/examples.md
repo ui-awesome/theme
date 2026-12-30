@@ -60,7 +60,8 @@ final class Menu implements Stringable, ThemeableInterface
 
     public function __toString(): string
     {
-        $attributes = Attributes::render(['data-menu' => 'export', ...$this->attributes]);
+        // The hook of the script goes last, so no theme can replace it.
+        $attributes = Attributes::render([...$this->attributes, 'data-menu' => 'export']);
 
         return "<details{$attributes}><summary class=\"{$this->toggleClass}\">Export</summary></details>";
     }

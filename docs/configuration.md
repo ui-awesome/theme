@@ -63,10 +63,11 @@ such as `alt=""`. The rule also holds when the caller groups its values. `['data
 and no `null` values. It is the rule of `Attributes::merge()` of `ui-awesome/html-helper`, for attributes that no theme
 answers for.
 
-`apply()` works at once: the attributes that the component already has count as defaults, and the theme replaces them. A
-component with setters should not depend on when `theme()` is called. It keeps the theme and the parts, and when it
-renders it calls `attributes()`, adds its own attributes on top, and passes itself to `configure()`. The elements of
-`ui-awesome/html-core` do this, so their setters win in any order.
+`apply()` works at once: the attributes that the component already has count as defaults, and the theme replaces them,
+except `class`, where its names are added to those of the component. A component with setters should not depend on when
+`theme()` is called. It keeps the theme and the parts, and when it renders it calls `attributes()`, adds its own
+attributes on top, and passes itself to `configure()`. The elements of `ui-awesome/html-core` do this, so their setters
+win in any order.
 
 ## What a theme can set
 
@@ -80,7 +81,8 @@ forbids inline styles and scripts:
 - Boolean values of `aria-*` and `data-*` attributes become the text `true` or `false`, as ARIA requires.
 
 Attributes that scripts or assistive technology depend on, such as the `data-*` hooks of a widget or `aria-expanded`,
-belong to the widget. It passes them as the caller, so a theme cannot replace them.
+belong to the widget. It passes them as the caller to `Theme::attributes()`, so a theme cannot replace them. A component
+that is themed with `Theme::apply()` writes them last when it renders, after everything a theme or a recipe set.
 
 ## Recipes
 

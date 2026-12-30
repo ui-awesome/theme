@@ -7,6 +7,7 @@ namespace uiawesome\theme\tests;
 use LogicException;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use ReflectionClass;
 use uiawesome\theme\exception\Message;
 use uiawesome\theme\{Recipe, Theme};
 use uiawesome\theme\tests\support\{Box, Card, Part};
@@ -62,6 +63,23 @@ final class RecipeTest extends TestCase
         );
 
         $recipe->configure(new Box(), Theme::compose(), Part::MENU);
+    }
+
+    public function testThrowLogicExceptionWhenRecipeReturnsNoComponent(): void
+    {
+        // built through reflection: static analysis rejects a closure that does not return the component
+        $recipe = new ReflectionClass(Recipe::class)->newInstance(
+            Card::class,
+            [],
+            static fn(Card $card): mixed => null,
+        );
+
+        $this->expectException(LogicException::class);
+        $this->expectExceptionMessage(
+            Message::RECIPE_MUST_RETURN_COMPONENT->getMessage(Part::class, 'MENU', Card::class, 'null'),
+        );
+
+        $recipe->configure(new Card(), Theme::compose(), Part::MENU);
     }
 
     public function testThrowLogicExceptionWhenRecipeReturnsOtherClass(): void

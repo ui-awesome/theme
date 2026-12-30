@@ -9,6 +9,8 @@ use LogicException;
 use uiawesome\theme\exception\Message;
 use UnitEnum;
 
+use function get_debug_type;
+
 /**
  * Answers for a part whose look needs more than attributes, such as a nested icon or the classes of inner elements.
  *
@@ -75,7 +77,7 @@ final readonly class Recipe
                     $part::class,
                     $part->name,
                     $component::class,
-                    $configured::class,
+                    get_debug_type($configured),
                 ),
             );
         }

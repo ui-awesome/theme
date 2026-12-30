@@ -21,7 +21,8 @@ archives: use the installed source or the documentation of the matching revision
   case for each variant, size or state. Do not add string keys, a registry or a global current theme.
 
 - Write a pack with `Theme::of(Part::class, static fn(Part $part): string => match ($part) { ... })` and no `default`
-  arm, so a new case fails when the theme is created. Return `null` only for parts that another theme answers for.
+  arm, so a new case fails when the theme is created. A pack that leaves parts to another theme declares `string|null`
+  and returns `null` for them.
 
 - Join packs with `Theme::compose()`, override single parts with `with()`, and finish with `require()` and every enum in
   use. Create the theme once and share it.
@@ -48,10 +49,10 @@ Do not "fix" these; they are documented behavior covered by tests.
   replaces it.
 - A later answer replaces the earlier one as a whole, with its recipe. Answers are not merged between themes.
 - `attributes()` returns the attributes that a recipe states, and never runs its closure.
-- In `attributes()` the caller wins. In `apply()` the theme replaces the attributes that the component already has,
-  because they count as defaults.
-- An answer cannot set `style` or an event handler: `InvalidArgumentException` when it is created, or from `apply()`
-  when a recipe sets one on its component.
+- In `attributes()` the caller wins. In `apply()` the attributes that the component already has count as defaults: the
+  theme replaces them, except `class`, where its names are added to those of the component.
+- An answer cannot set `style` or an event handler: `InvalidArgumentException` when it is created, or from
+  `configure()`, and from `apply()`, which calls it, when a recipe sets one on its component.
 - `null` values in an answer are dropped, so a theme cannot remove an attribute. Only the caller can.
 
 Out of scope: rendering and encoding, which belong to `ui-awesome/html-helper` and `ui-awesome/html-core`, and the
