@@ -1,19 +1,36 @@
-# Installation guide
+# Installation
 
-## System requirements
-
-- [`PHP`](https://www.php.net/downloads) 8.4 or higher.
-- [`Composer`](https://getcomposer.org/download/) for dependency management.
-- [`Yii2`](https://github.com/yiisoft/yii2/tree/22.0) 22.0 development branch.
-
-## Installation
-
-Install the extension with [Composer](https://getcomposer.org/download/).
+Theme is framework-independent and requires PHP 8.4 or newer.
 
 ```bash
-composer require github_username/github_repository-name "yiisoft/yii2:^22.0@dev"
+composer require ui-awesome/theme:^0.1
 ```
 
-The application must explicitly allow the Yii development branch, as shown in the command above.
+Its only runtime dependency is `ui-awesome/html-helper`, which merges CSS classes and stores attributes. No
+configuration file, service or build step is required.
+
+Load the application's Composer autoloader and create a theme.
+
+```php
+<?php
+
+declare(strict_types=1);
+
+require __DIR__ . '/vendor/autoload.php';
+
+use uiawesome\theme\Theme;
+
+enum Part
+{
+    case TOOLBAR;
+}
+
+$theme = Theme::of(Part::class, static fn(Part $part): string => 'd-flex gap-2');
+
+echo $theme->attributes(Part::TOOLBAR)['class'];
+// d-flex gap-2
+```
+
+Consult [configuration](configuration.md), [usage examples](examples.md) and [testing](testing.md) for the next steps.
 
 [Back to documentation](../README.md#documentation)

@@ -15,48 +15,48 @@
     <g>
         <rect class="box-bg" x="20" y="20" width="570" height="100" rx="6"/>
         <rect x="20" y="20" width="4" height="100" fill="#1f883d"/>
-        <text class="title" x="40" y="50">Best Practices</text>
-        <text class="content" x="40" y="78">PSR standards &#8226; Clean code &#8226; Documentation ready</text>
-        <text class="content" x="40" y="98">PER Coding Style 3.0 &#8226; StyleCI recommended preset</text>
+        <text class="title" x="40" y="50">Complete When Created</text>
+        <text class="content" x="40" y="78">Missing answers fail while the theme is built, not during a render</text>
+        <text class="content" x="40" y="98">PHPStan checks answers and recipes at level max</text>
     </g>
 
     <g>
         <rect class="box-bg" x="610" y="20" width="570" height="100" rx="6"/>
         <rect x="610" y="20" width="4" height="100" fill="#1f883d"/>
-        <text class="title" x="630" y="50">Easy Setup</text>
-        <text class="content" x="630" y="78">Quick start template &#8226; Configuration examples &#8226; Clear structure</text>
-        <text class="content" x="630" y="98">Ready-to-use project scaffolding</text>
+        <text class="title" x="630" y="50">One Object, Every Consumer</text>
+        <text class="content" x="630" y="78">Components, templates and widgets ask the same immutable theme</text>
+        <text class="content" x="630" y="98">Any renderer that takes an attributes array works</text>
     </g>
 
     <g>
         <rect class="box-bg" x="20" y="140" width="570" height="100" rx="6"/>
         <rect x="20" y="140" width="4" height="100" fill="#1f883d"/>
-        <text class="title" x="40" y="170">GitHub Actions</text>
-        <text class="content" x="40" y="198">CI/CD workflows &#8226; Automated testing &#8226; Quality checks</text>
-        <text class="content" x="40" y="218">Actionlint &#8226; PHPStan &#8226; ECS &#8226; Infection</text>
+        <text class="title" x="40" y="170">Overrides Without Subclassing</text>
+        <text class="content" x="40" y="198">An application replaces the answer for a single part</text>
+        <text class="content" x="40" y="218">Attributes and classes of the caller always win</text>
     </g>
 
     <g>
         <rect class="box-bg" x="610" y="140" width="570" height="100" rx="6"/>
         <rect x="610" y="140" width="4" height="100" fill="#1f883d"/>
-        <text class="title" x="630" y="170">Quality Tools</text>
-        <text class="content" x="630" y="198">PHPStan level max &#8226; StyleCI &#8226; Prettier &#8226; Markdownlint</text>
-        <text class="content" x="630" y="218">Mutation testing with 100% MSI requirement</text>
+        <text class="title" x="630" y="170">Parts Named by Each Package</text>
+        <text class="content" x="630" y="198">A part is an enum case, so packages never share string keys</text>
+        <text class="content" x="630" y="218">Themes of several packages join into one</text>
     </g>
 
     <g>
         <rect class="box-bg" x="20" y="260" width="570" height="100" rx="6"/>
         <rect x="20" y="260" width="4" height="100" fill="#1f883d"/>
-        <text class="title" x="40" y="290">PHP 8.4+</text>
-        <text class="content" x="40" y="318">ECS, PHPStan and Rector target PHP 8.4</text>
-        <text class="content" x="40" y="338">CI runs PHPUnit on PHP 8.4, 8.5 and 8.6</text>
+        <text class="title" x="40" y="290">Strict CSP and Color Modes</text>
+        <text class="content" x="40" y="318">Themes cannot emit style attributes or event handlers</text>
+        <text class="content" x="40" y="338">Colors stay in the stylesheet as custom properties</text>
     </g>
 
     <g>
         <rect class="box-bg" x="610" y="260" width="570" height="100" rx="6"/>
         <rect x="610" y="260" width="4" height="100" fill="#1f883d"/>
-        <text class="title" x="630" y="290">Testing Ready</text>
-        <text class="content" x="630" y="318">PHPUnit 12.5 &#8226; Mutation testing &#8226; Codecov integration</text>
-        <text class="content" x="630" y="338">Dependency checker &#8226; Rector automated refactoring</text>
+        <text class="title" x="630" y="290">Worker-Safe and Fast</text>
+        <text class="content" x="630" y="318">No static or global state, safe to share between requests</text>
+        <text class="content" x="630" y="338">One question per column themes a table of any length</text>
     </g>
 </svg>
