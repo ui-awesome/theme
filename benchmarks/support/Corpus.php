@@ -36,6 +36,26 @@ final class Corpus
      * Number of rows of the table.
      */
     private const int ROWS = 50;
+    /**
+     * @var array<string, int> Number of calls that make each case large enough to measure, keyed by its name.
+     *
+     * The names are listed here, apart from the calls, so that listing the cases loads no class of the package: a
+     * runner lists them also on a commit that does not have the class yet.
+     */
+    private const array TIMES = [
+        'apply-attributes' => 100,
+        'apply-recipe' => 100,
+        'attributes-list' => 100,
+        'attributes-part' => 100,
+        'attributes-part-and-class' => 100,
+        'attributes-part-and-data' => 100,
+        'build-compose' => 100,
+        'build-of' => 100,
+        'build-require' => 100,
+        'build-with' => 100,
+        'table-per-cell' => 1,
+        'table-per-column' => 1,
+    ];
 
     /**
      * Returns the names of the cases.
@@ -44,7 +64,7 @@ final class Corpus
      */
     public static function caseNames(): array
     {
-        return array_keys(self::cases());
+        return array_keys(self::TIMES);
     }
 
     /**
@@ -121,10 +141,9 @@ final class Corpus
      */
     public static function times(string $case): int
     {
-        return match ($case) {
-            'table-per-cell', 'table-per-column' => 1,
-            default => 100,
-        };
+        return self::TIMES[$case] ?? throw new InvalidArgumentException(
+            "Unknown case '{$case}'.",
+        );
     }
 
     /**
