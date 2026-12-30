@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI Awesome Theme"
+  short_description: "Theme widgets and components with one object"
+  default_prompt: "Use $ui-awesome-theme to name the parts of a widget and write a theme for them."
