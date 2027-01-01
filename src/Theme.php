@@ -7,7 +7,7 @@ namespace uiawesome\theme;
 use Closure;
 use InvalidArgumentException;
 use LogicException;
-use uiawesome\html\helper\Attributes;
+use uiawesome\html\helper\{Attributes, CSSClass};
 use uiawesome\theme\exception\Message;
 use UnitEnum;
 
@@ -113,6 +113,37 @@ final readonly class Theme
         return $attributes === [] && count($layers) === 1
             ? $layers[0]
             : Attributes::merge(...[...$layers, $attributes]);
+    }
+
+    /**
+     * Returns the class names of the parts, for the places that take a class and not an array of attributes.
+     *
+     * The names accumulate in the order of the parts, as in {@see attributes()}, and a `null` part is skipped, so a
+     * part that depends on a condition needs no filter.
+     *
+     * Usage example:
+     * ```php
+     * $pager = ['activePageCssClass' => $theme->classes(Part::PAGE_ACTIVE)];
+     * $cell = $theme->classes(Part::CELL, $numeric ? Part::CELL_NUMBER : null);
+     * ```
+     *
+     * @param UnitEnum|null ...$parts Parts to read, in order.
+     *
+     * @return string Class names separated by a space, or `''` when no part has one.
+     */
+    public function classes(UnitEnum|null ...$parts): string
+    {
+        $classes = [];
+
+        foreach ($parts as $part) {
+            $class = $part === null ? null : $this->answers[$part::class][$part->name]['attributes']['class'] ?? null;
+
+            if (is_string($class)) {
+                $classes[] = $class;
+            }
+        }
+
+        return CSSClass::toString(implode(' ', $classes));
     }
 
     /**

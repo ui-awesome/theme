@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## 0.1.1 Under development
 
+- feat: add `Theme::classes()`, which returns the class names of the parts as a string and skips a `null` part.
+
 ## 0.1.0 December 30, 2026
 
 - feat: initial development release.

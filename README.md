@@ -213,6 +213,13 @@ echo Html::tag('span', 'Paid', $theme->attributes(Part::BADGE, ['class' => 'ms-2
 // <span class="badge text-bg-success ms-2">Paid</span>
 ```
 
+Where a widget of the framework takes a class name and not an array, `Theme::classes()` returns the names of one or more
+parts as a string. It skips a `null` part, so a part that depends on a condition needs no filter:
+
+```php
+echo Html::tag('td', $value, ['class' => $theme->classes(Part::CARD, $numeric ? Part::NUMBER : null)]);
+```
+
 #### In your own widget
 
 A widget names its parts, receives the theme and asks. It needs only this package. The
