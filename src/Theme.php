@@ -13,6 +13,7 @@ use UnitEnum;
 
 use function count;
 use function implode;
+use function in_array;
 use function is_array;
 use function is_string;
 use function preg_match;
@@ -111,15 +112,21 @@ final readonly class Theme
             $layers[] = $this->answers[$part::class][$part->name]['attributes'] ?? [];
         }
 
-        // an answer is merged already, and a table can ask for the same one in every cell
-        $merged = $attributes === [] && count($layers) === 1
-            ? $layers[0]
-            : Attributes::merge(...[...$layers, $attributes]);
+        if ($attributes === [] && count($layers) === 1) {
+            // an answer is merged already, and a table can ask for the same one in every cell
+            // Equivalent mutant: the merge below returns the same answer, only slower.
+            // @infection-ignore ReturnRemoval
+            return $layers[0];
+        }
 
-        foreach ($attributes as $name => $value) {
-            if ($value === null) {
-                // the helper of a framework can read the key: in Yii, `'id' => null` asks for no generated ID
-                $merged[$name] = null;
+        $merged = Attributes::merge(...[...$layers, $attributes]);
+
+        if (in_array(null, $attributes, true)) {
+            // the helper of a framework can read the key: in Yii, `'id' => null` asks for no generated ID
+            foreach ($attributes as $name => $value) {
+                if ($value === null) {
+                    $merged[$name] = null;
+                }
             }
         }
 
