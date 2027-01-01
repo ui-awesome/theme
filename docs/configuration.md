@@ -10,6 +10,7 @@ method that changes it returns a new theme.
 | `with(UnitEnum $part, $answer)`           | Replaces the answer for one part.                                                   |
 | `require(string ...$parts)`               | Throws `LogicException` when a case of the enums has no answer.                     |
 | `attributes($parts, array $attributes)`   | Returns the attributes of a part or list of parts, merged with those of the caller. |
+| `classes(...$parts)`                      | Returns the class names of the parts as one string, skipping a `null` part.         |
 | `apply(ThemeableInterface, UnitEnum ...)` | Adds the attributes of the parts to a component and runs their recipes.             |
 | `configure(ThemeableInterface, ...)`      | Runs only the recipes, for a component that merges the attributes itself.           |
 

@@ -330,6 +330,42 @@ final class ThemeTest extends TestCase
         );
     }
 
+    public function testClassesJoinsPartsInOrderWithoutRepeatingNames(): void
+    {
+        $theme = Theme::of(
+            Part::class,
+            static fn(Part $part): array|string => match ($part) {
+                Part::MENU => ['role' => 'menu'],
+                Part::TABLE => 'table shared',
+                Part::TABLE_STRIPED => [
+                    'class' => 'shared striped',
+                    'title' => 'rows',
+                ],
+            },
+        );
+
+        self::assertSame(
+            'table shared',
+            $theme->classes(Part::TABLE),
+            'One part must answer with its class names.',
+        );
+        self::assertSame(
+            'table shared striped',
+            $theme->classes(Part::TABLE, null, Part::MENU, Part::TABLE_STRIPED),
+            "Names must accumulate in order, once each, skipping 'null' and parts without a class.",
+        );
+        self::assertSame(
+            '',
+            $theme->classes(Part::MENU, OtherPart::TABLE, null),
+            'Parts without a class, or without an answer, must give an empty string.',
+        );
+        self::assertSame(
+            '',
+            $theme->classes(),
+            'No part must give an empty string.',
+        );
+    }
+
     public function testComposeReplacesOnlyAnswersOfLaterThemes(): void
     {
         $base = Theme::of(
