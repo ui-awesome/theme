@@ -218,9 +218,40 @@ final class ThemeTest extends TestCase
         );
     }
 
+    public function testAttributesKeepsTheLastValueOfCallerOverItsOwnNull(): void
+    {
+        $theme = Theme::compose()->with(
+            Part::TABLE,
+            ['data-menu' => 'theme'],
+        );
+
+        self::assertSame(
+            ['data-menu' => 'caller'],
+            $theme->attributes(
+                Part::TABLE,
+                [
+                    'data-menu' => null,
+                    'data' => ['menu' => 'caller'],
+                ],
+            ),
+            "A value written after a 'null' under another form of the name must win.",
+        );
+        self::assertSame(
+            ['data-menu' => null],
+            $theme->attributes(
+                Part::TABLE,
+                [
+                    'data' => ['menu' => 'caller'],
+                    'data-menu' => null,
+                ],
+            ),
+            "A 'null' written last must remove the attribute and stay in the result.",
+        );
+    }
+
     /**
      * @param array<string>|string|Stringable|UnitEnum|null $class
-     * @param array{class?: string} $expected
+     * @param array{class?: string|null} $expected
      */
     #[DataProviderExternal(ThemeProvider::class, 'callerClasses')]
     public function testAttributesMergesClassOfCaller(
@@ -324,9 +355,9 @@ final class ThemeTest extends TestCase
             'Attributes of the caller must be kept.',
         );
         self::assertSame(
-            ['aria-busy' => 'true'],
+            ['aria-busy' => 'true', 'title' => null],
             $theme->attributes([], ['aria' => ['busy' => true], 'title' => null]),
-            'Attributes of the caller must have their full names, without a part too.',
+            "Attributes of the caller must have their full names, and keep a 'null', without a part too.",
         );
     }
 

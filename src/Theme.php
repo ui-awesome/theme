@@ -13,6 +13,7 @@ use UnitEnum;
 
 use function count;
 use function implode;
+use function in_array;
 use function is_array;
 use function is_string;
 use function preg_match;
@@ -86,7 +87,8 @@ final readonly class Theme
      *
      * Classes accumulate: first those of the parts, in order, then those of the caller. For any other attribute the
      * last value wins, so an attribute of the caller always replaces the one of the theme, and `null` removes it.
-     * {@see Attributes::merge()} defines the rule.
+     * {@see Attributes::merge()} defines the rule. A `null` of the caller stays in the result, because the HTML helper
+     * of a framework can give the key a meaning: no helper renders it.
      *
      * The answer for the same arguments is always the same. Ask once for each column or kind of cell of a large table,
      * not once for each cell.
@@ -94,7 +96,8 @@ final readonly class Theme
      * @param array|UnitEnum $parts Part, or list of parts to merge in order.
      * @param array $attributes Attributes of the caller.
      *
-     * @return array HTML attributes under their full names, empty when neither the theme nor the caller has any.
+     * @return array HTML attributes under their full names, with the `null` values of the caller; empty when neither the
+     * theme nor the caller has any.
      *
      * @phpstan-param array<UnitEnum>|UnitEnum $parts
      * @phpstan-param mixed[] $attributes
@@ -109,10 +112,25 @@ final readonly class Theme
             $layers[] = $this->answers[$part::class][$part->name]['attributes'] ?? [];
         }
 
-        // an answer is merged already, and a table can ask for the same one in every cell
-        return $attributes === [] && count($layers) === 1
-            ? $layers[0]
-            : Attributes::merge(...[...$layers, $attributes]);
+        if ($attributes === [] && count($layers) === 1) {
+            // an answer is merged already, and a table can ask for the same one in every cell
+            // Equivalent mutant: the merge below returns the same answer, only slower.
+            // @infection-ignore ReturnRemoval
+            return $layers[0];
+        }
+
+        $merged = Attributes::merge(...[...$layers, $attributes]);
+
+        if (in_array(null, $attributes, true)) {
+            // the helper of a framework can read the key: in Yii, `'id' => null` asks for no generated ID
+            foreach ($attributes as $name => $value) {
+                if ($value === null && isset($merged[$name]) === false) {
+                    $merged[$name] = null;
+                }
+            }
+        }
+
+        return $merged;
     }
 
     /**
@@ -311,11 +329,17 @@ final readonly class Theme
         $values = $answer instanceof Recipe ? $answer->attributes : $answer;
 
         if (is_string($values)) {
-            $values = ['class' => $values];
-        } else {
-            foreach ($values as $name => $value) {
-                self::rejectName($part, $name);
-            }
+            // most answers are class names: they need no more than their own normalization
+            $class = CSSClass::toString($values);
+
+            return [
+                'attributes' => $class === '' ? [] : ['class' => $class],
+                'recipe' => $recipe,
+            ];
+        }
+
+        foreach ($values as $name => $value) {
+            self::rejectName($part, $name);
         }
 
         return [

@@ -30,7 +30,7 @@
     "prefer-stable": true,
     "require": {
         "php": "^8.4",
-        "ui-awesome/html-helper": "^0.9"
+        "ui-awesome/html-helper": "^0.9.1"
     },
     "require-dev": {
         "infection/infection": "^0.35",

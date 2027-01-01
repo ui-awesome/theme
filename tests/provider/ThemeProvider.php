@@ -44,11 +44,13 @@ final class ThemeProvider
             'boolean value of a prefixed attribute' => [
                 [
                     'aria-busy' => true,
+                    'data-menu' => true,
                     'data-open' => false,
                 ],
                 [
                     'aria-busy' => 'true',
-                    'data-open' => 'false',
+                    'data-menu' => true,
+                    'data-open' => false,
                 ],
             ],
             'closure' => [
@@ -158,6 +160,7 @@ final class ThemeProvider
                 [
                     'aria-busy' => 'true',
                     'data-menu' => 'theme',
+                    'title' => null,
                 ],
                 ' aria-busy="true" data-menu="theme"',
             ],
@@ -199,7 +202,7 @@ final class ThemeProvider
     /**
      * Class values of a caller, with the attributes expected when the theme answers with the class `theme`.
      *
-     * @return array<string, array{array<string>|string|Stringable|UnitEnum|null, array{class?: string}}>
+     * @return array<string, array{array<string>|string|Stringable|UnitEnum|null, array{class?: string|null}}>
      */
     public static function callerClasses(): array
     {
@@ -222,7 +225,7 @@ final class ThemeProvider
             ],
             'null' => [
                 null,
-                [],
+                ['class' => null],
             ],
             'string' => [
                 'own',

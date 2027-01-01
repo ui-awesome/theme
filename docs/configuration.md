@@ -3,16 +3,16 @@
 The package has no configuration files. A `Theme` holds the answers for the parts of one or more packages, and every
 method that changes it returns a new theme.
 
-| Method                                    | Effect                                                                              |
-| ----------------------------------------- | ----------------------------------------------------------------------------------- |
-| `Theme::of(string $parts, Closure)`       | Creates a theme with the answer of the closure for every case of an enum.           |
-| `Theme::compose(Theme ...$themes)`        | Joins themes. When several answer for a part, the last answer replaces the others.  |
-| `with(UnitEnum $part, $answer)`           | Replaces the answer for one part.                                                   |
-| `require(string ...$parts)`               | Throws `LogicException` when a case of the enums has no answer.                     |
-| `attributes($parts, array $attributes)`   | Returns the attributes of a part or list of parts, merged with those of the caller. |
-| `classes(...$parts)`                      | Returns the class names of the parts as one string, skipping a `null` part.         |
-| `apply(ThemeableInterface, UnitEnum ...)` | Adds the attributes of the parts to a component and runs their recipes.             |
-| `configure(ThemeableInterface, ...)`      | Runs only the recipes, for a component that merges the attributes itself.           |
+| Method                                    | Effect                                                                                                                                                                 |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Theme::of(string $parts, Closure)`       | Creates a theme with the answer of the closure for every case of an enum.                                                                                              |
+| `Theme::compose(Theme ...$themes)`        | Joins themes. When several answer for a part, the last answer replaces the others.                                                                                     |
+| `with(UnitEnum $part, $answer)`           | Replaces the answer for one part.                                                                                                                                      |
+| `require(string ...$parts)`               | Throws `LogicException` when a case of the enums has no answer.                                                                                                        |
+| `attributes($parts, array $attributes)`   | Returns the attributes of a part or list of parts, merged with those of the caller. A `null` of the caller removes the attribute of the theme and stays in the result. |
+| `classes(...$parts)`                      | Returns the class names of the parts as one string, skipping a `null` part.                                                                                            |
+| `apply(ThemeableInterface, UnitEnum ...)` | Adds the attributes of the parts to a component and runs their recipes.                                                                                                |
+| `configure(ThemeableInterface, ...)`      | Runs only the recipes, for a component that merges the attributes itself.                                                                                              |
 
 ## Naming the parts
 
