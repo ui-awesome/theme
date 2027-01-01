@@ -220,7 +220,7 @@ final class ThemeTest extends TestCase
 
     /**
      * @param array<string>|string|Stringable|UnitEnum|null $class
-     * @param array{class?: string} $expected
+     * @param array{class?: string|null} $expected
      */
     #[DataProviderExternal(ThemeProvider::class, 'callerClasses')]
     public function testAttributesMergesClassOfCaller(
@@ -324,9 +324,9 @@ final class ThemeTest extends TestCase
             'Attributes of the caller must be kept.',
         );
         self::assertSame(
-            ['aria-busy' => 'true'],
+            ['aria-busy' => 'true', 'title' => null],
             $theme->attributes([], ['aria' => ['busy' => true], 'title' => null]),
-            'Attributes of the caller must have their full names, without a part too.',
+            "Attributes of the caller must have their full names, and keep a 'null', without a part too.",
         );
     }
 
