@@ -113,12 +113,5 @@
         "tally-baseline": "Runs the Tally benchmarks and keeps the results in runtime/tally/baseline.",
         "tests": "Runs PHPUnit.",
         "zizmor": "Audits GitHub Actions workflows with zizmor."
-    },
-    "repositories": [
-        {
-            "type": "path",
-            "url": "../html-helper",
-            "options": { "symlink": true, "versions": { "ui-awesome/html-helper": "0.9.1" } }
-        }
-    ]
+    }
 }
