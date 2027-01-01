@@ -124,7 +124,7 @@ final readonly class Theme
         if (in_array(null, $attributes, true)) {
             // the helper of a framework can read the key: in Yii, `'id' => null` asks for no generated ID
             foreach ($attributes as $name => $value) {
-                if ($value === null) {
+                if ($value === null && isset($merged[$name]) === false) {
                     $merged[$name] = null;
                 }
             }

@@ -218,6 +218,37 @@ final class ThemeTest extends TestCase
         );
     }
 
+    public function testAttributesKeepsTheLastValueOfCallerOverItsOwnNull(): void
+    {
+        $theme = Theme::compose()->with(
+            Part::TABLE,
+            ['data-menu' => 'theme'],
+        );
+
+        self::assertSame(
+            ['data-menu' => 'caller'],
+            $theme->attributes(
+                Part::TABLE,
+                [
+                    'data-menu' => null,
+                    'data' => ['menu' => 'caller'],
+                ],
+            ),
+            "A value written after a 'null' under another form of the name must win.",
+        );
+        self::assertSame(
+            ['data-menu' => null],
+            $theme->attributes(
+                Part::TABLE,
+                [
+                    'data' => ['menu' => 'caller'],
+                    'data-menu' => null,
+                ],
+            ),
+            "A 'null' written last must remove the attribute and stay in the result.",
+        );
+    }
+
     /**
      * @param array<string>|string|Stringable|UnitEnum|null $class
      * @param array{class?: string|null} $expected
